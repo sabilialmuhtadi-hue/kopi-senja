@@ -1,0 +1,10 @@
+.vercel
+_archive_v1/
+_qa/
+DESIGN-ATM.md
+design-ref/
+.env
+.env.*
+*.log
+Thumbs.db
+.DS_Store

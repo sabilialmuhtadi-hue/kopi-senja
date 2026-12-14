@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Senja — Specialty Coffee &amp; Roastery Jakarta Selatan</title>
+  <meta name="description" content="Kopi Senja: small-batch specialty coffee &amp; roastery di Kemang dan Senopati, Jakarta Selatan. Seduhan single-origin Indonesia dan pastry artisan setiap hari pukul 07.00–22.00 WIB.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lompat ke konten utama</a>
+
+  <!-- Sticky TopNavBar -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-wordmark" href="#cerita">Kopi Senja</a>
+
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <a class="nav-link is-active" href="#cerita">Cerita</a>
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-link" href="#ruang">Ruang</a>
+        <a class="nav-link" href="#cabang">Cabang</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-cart" id="cart-open-btn" type="button" aria-controls="cart-drawer" aria-expanded="false">
+          <span>Keranjang (<span class="tabular-nums" id="cart-count">0</span>)</span>
+        </button>
+        <button class="btn btn-primary header-cta-desktop" type="button" data-open-reservation="">
+          Reservasi
+        </button>
+        <button class="nav-toggle" id="mobile-nav-open" type="button" aria-label="Buka menu navigasi" aria-controls="mobile-nav-drawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Hero Asimetris -->
+    <section class="hero-section" id="cerita">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="sage-pill" data-hero-reveal>
+            <svg class="icon-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+            <span class="tabular-nums">Buka Setiap Hari · 07.00–22.00 WIB</span>
+          </div>
+
+          <h1 class="hero-title" data-hero-reveal>Ritual Kopi di Ujung Senja.</h1>
+
+          <p class="hero-lead" data-hero-reveal>
+            Roastery small-batch di Jakarta Selatan yang merayakan biji kopi single-origin Indonesia. Kami menyangrai dengan presisi setiap pekan untuk menemani ritual seduh sore yang tenang, hangat, dan tak terburu-buru.
+          </p>
+
+          <div class="hero-cta-row" data-hero-reveal>
+            <a class="btn btn-primary btn-lg" href="#menu">Lihat Menu</a>
+            <button class="btn btn-outline btn-lg" type="button" data-open-reservation="">Reservasi Meja</button>
+          </div>
+
+          <div class="hero-metrics" data-hero-reveal>
+            <div class="metric-item">
+              <p class="metric-value tabular-nums">100%</p>
+              <p class="metric-label">Single-Origin Nusantara</p>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <p class="metric-value">Kemang &amp; Senopati</p>
+              <p class="metric-label">Jakarta Selatan</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-media-grid">
+            <figure class="hero-frame hero-frame-left" data-hero-parallax-a>
+              <img src="img/hero-barista.jpg" alt="Barista menyeduh kopi pour-over perlahan di bar kayu dan batu travertine Kopi Senja dalam cahaya pagi" width="900" height="1206">
+            </figure>
+            <figure class="hero-frame hero-frame-right" data-hero-parallax-b>
+              <img class="img-pos-menu1" src="img/menu1.jpg" alt="Segelas es kopi susu gula aren dengan pusaran espresso crema dan susu dingin di meja kedai Kopi Senja" width="736" height="1287">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Menu Hari Ini -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="menu-header">
+          <div class="section-heading">
+            <p class="eyebrow">KURASI HARIAN</p>
+            <h2 class="section-title">Menu Hari Ini</h2>
+          </div>
+
+          <div class="menu-tabs" role="tablist" aria-label="Kategori Menu">
+            <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-filter="Semua">Semua</button>
+            <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="Signature">Signature</button>
+            <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="Manual Brew">Manual Brew</button>
+            <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="Pastry">Pastry</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Item 1 -->
+          <article class="menu-card" data-category="Signature" data-id="es-kopi-senja">
+            <div class="menu-card-body">
+              <div class="menu-card-media">
+                <img class="img-pos-menu1" src="img/menu1.jpg" alt="Es Kopi Senja disajikan dalam gelas bening beralas tatakan keramik krem dengan pusaran susu dan gula aren" width="736" height="1287">
+              </div>
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span class="badge-category">SIGNATURE</span>
+                  <span class="menu-price tabular-nums">Rp28.000</span>
+                </div>
+                <h3 class="menu-card-title">Es Kopi Senja</h3>
+                <p class="menu-card-desc">
+                  Double ristretto house blend dengan susu segar dan gula aren organik. Catatan rasa: karamel hangat, cokelat hitam, dan tekstur lembut.
+                </p>
+              </div>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-card-note">Tersedia Dingin</span>
+              <button class="btn-add" type="button" data-add-cart="es-kopi-senja" aria-label="Tambah Es Kopi Senja ke keranjang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="menu-card" data-category="Signature" data-id="aren-oat-latte">
+            <div class="menu-card-body">
+              <div class="menu-card-media">
+                <img src="img/menu-aren-oat.jpg" alt="Aren Oat Latte dingin dalam gelas silinder di atas meja batu dengan perpaduan oat milk dan sirup aren" width="900" height="672">
+              </div>
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span class="badge-category">SIGNATURE</span>
+                  <span class="menu-price tabular-nums">Rp34.000</span>
+                </div>
+                <h3 class="menu-card-title">Aren Oat Latte</h3>
+                <p class="menu-card-desc">
+                  Espresso single-origin dipadukan dengan oat milk barista dan sirup aren. Catatan rasa: hazelnut panggang, madu hutan, dan akhir yang bersih.
+                </p>
+              </div>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-card-note">100% Nabati</span>
+              <button class="btn-add" type="button" data-add-cart="aren-oat-latte" aria-label="Tambah Aren Oat Latte ke keranjang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="menu-card" data-category="Manual Brew" data-id="v60-aceh-gayo">
+            <div class="menu-card-body">
+              <div class="menu-card-media">
+                <img src="img/menu-v60.jpg" alt="Proses seduh manual V60 Aceh Gayo dengan dripper keramik di atas server kaca dan uap air hangat" width="900" height="672">
+              </div>
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span class="badge-category">MANUAL BREW</span>
+                  <span class="menu-price tabular-nums">Rp32.000</span>
+                </div>
+                <h3 class="menu-card-title">V60 Aceh Gayo</h3>
+                <p class="menu-card-desc">
+                  Diseduh manual dengan rasio 1:15 dari biji Pantan Musara proses washed. Catatan rasa: jeruk mandarin, teh hitam, dan manis gula tebu.
+                </p>
+              </div>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-card-note">Panas / Es</span>
+              <button class="btn-add" type="button" data-add-cart="v60-aceh-gayo" aria-label="Tambah V60 Aceh Gayo ke keranjang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="menu-card" data-category="Pastry" data-id="butter-croissant">
+            <div class="menu-card-body">
+              <div class="menu-card-media">
+                <img src="img/menu3.jpg" alt="Butter Croissant keemasan berlapis renyah disajikan hangat di atas piring keramik" width="672" height="1073">
+              </div>
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span class="badge-category">PASTRY</span>
+                  <span class="menu-price tabular-nums">Rp28.000</span>
+                </div>
+                <h3 class="menu-card-title">Butter Croissant</h3>
+                <p class="menu-card-desc">
+                  Dipanggang setiap pagi dengan mentega Prancis fermentasi. Lapisan luar renyah keemasan dengan rongga dalam yang lembut dan harum.
+                </p>
+              </div>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-card-note">Panggang Pagi</span>
+              <button class="btn-add" type="button" data-add-cart="butter-croissant" aria-label="Tambah Butter Croissant ke keranjang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="menu-card" data-category="Manual Brew" data-id="cold-brew-flores">
+            <div class="menu-card-body">
+              <div class="menu-card-media">
+                <img src="img/menu-coldbrew.jpg" alt="Cold Brew Flores Bajawa berwarna amber jernih di atas balok es dalam gelas pendek" width="900" height="672">
+              </div>
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span class="badge-category">MANUAL BREW</span>
+                  <span class="menu-price tabular-nums">Rp35.000</span>
+                </div>
+                <h3 class="menu-card-title">Cold Brew Flores Bajawa</h3>
+                <p class="menu-card-desc">
+                  Ekstraksi dingin 18 jam menghasilkan tubuh kopi yang bersih dan rendah keasaman. Catatan rasa: kakao panggang, rempah kayu manis, dan molase.
+                </p>
+              </div>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-card-note">Seduh Dingin 18 Jam</span>
+              <button class="btn-add" type="button" data-add-cart="cold-brew-flores" aria-label="Tambah Cold Brew Flores Bajawa ke keranjang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 6 -->
+          <article class="menu-card" data-category="Pastry" data-id="kouign-amann">
+            <div class="menu-card-body">
+              <div class="menu-card-media">
+                <img src="img/menu-pastry.jpg" alt="Pastry Kouign-Amann karamel renyah di atas piring batu hangat di sebelah cangkir espresso keramik" width="900" height="672">
+              </div>
+              <div class="menu-card-content">
+                <div class="menu-card-meta">
+                  <span class="badge-category">PASTRY</span>
+                  <span class="menu-price tabular-nums">Rp32.000</span>
+                </div>
+                <h3 class="menu-card-title">Kouign-Amann</h3>
+                <p class="menu-card-desc">
+                  Pastry berlapis dengan karamelisasi gula pasir dan sedikit garam laut. Pasangan serasi untuk kopi hitam manual brew sore hari.
+                </p>
+              </div>
+            </div>
+            <div class="menu-card-footer">
+              <span class="menu-card-note">Karamel Renyah</span>
+              <button class="btn-add" type="button" data-add-cart="kouign-amann" aria-label="Tambah Kouign-Amann ke keranjang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Craft & Ruang (Blok Gelap #211712) -->
+    <section class="craft-section" id="ruang">
+      <div class="container craft-grid">
+        <div class="craft-copy">
+          <p class="eyebrow eyebrow-dark">CRAFT &amp; RUANG</p>
+          <h2 class="section-title section-title-dark">
+            Disangrai Mingguan. Diseduh untuk Ketenangan.
+          </h2>
+          <p class="craft-lead">
+            Setiap pekan, kami menyangrai biji pilihan dari dataran tinggi Aceh Gayo dan Flores Bajawa dalam batch kecil. Ruang kami dirancang dengan akustik tenang, pencahayaan alami, dan meja kayu solid—ideal untuk bekerja fokus (WFC) maupun berbincang santai di sore hari.
+          </p>
+
+          <div class="craft-origins">
+            <div>
+              <p class="origin-title">Aceh Gayo</p>
+              <p class="origin-meta tabular-nums">Washed · 1.500 mdpl · Citrus &amp; Teh Hitam</p>
+            </div>
+            <div>
+              <p class="origin-title">Flores Bajawa</p>
+              <p class="origin-meta tabular-nums">Semi-Washed · 1.400 mdpl · Kakao &amp; Rempah</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="craft-media-grid">
+          <figure class="craft-frame craft-frame-left" data-craft-parallax-a>
+            <img class="craft-img-roasting" src="img/craft-roasting.jpg" alt="Biji kopi single-origin Indonesia yang baru disangrai sedang didinginkan di cooling tray besi cor" width="900" height="672">
+          </figure>
+          <figure class="craft-frame craft-frame-right" data-craft-parallax-b>
+            <img src="img/craft-space.jpg" alt="Suasana ruang kerja kedai Kopi Senja dengan meja kayu panjang, lampu gantung hangat, dan cahaya alami sore hari" width="900" height="1206">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Cabang Jakarta Selatan & Catatan Tamu -->
+    <section class="branch-section" id="cabang">
+      <div class="container">
+        <div class="section-heading branch-heading">
+          <p class="eyebrow">LOKASI KAMI</p>
+          <h2 class="section-title">Cabang Jakarta Selatan</h2>
+        </div>
+
+        <div class="branch-grid">
+          <!-- Kemang -->
+          <article class="branch-card" data-card-reveal>
+            <div class="branch-card-top">
+              <div class="branch-header-row">
+                <div>
+                  <h3 class="branch-name">Kopi Senja Kemang</h3>
+                  <p class="branch-address">Jl. Kemang Raya No. 48, Jakarta Selatan</p>
+                </div>
+                <span class="sage-pill tabular-nums">07.00–22.00 WIB</span>
+              </div>
+
+              <div class="facility-list">
+                <span class="facility-tag tabular-nums">Wi-Fi 150 Mbps</span>
+                <span class="facility-tag">Stopkontak</span>
+                <span class="facility-tag">Teras Rindang</span>
+              </div>
+            </div>
+
+            <div class="branch-card-actions">
+              <a class="btn btn-outline btn-md" href="https://maps.google.com/?q=Jl.+Kemang+Raya+No.+48+Jakarta+Selatan" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11z"></path>
+                  <circle cx="12" cy="10" r="2.2"></circle>
+                </svg>
+                <span>Google Maps</span>
+              </a>
+              <button class="btn btn-primary btn-md" type="button" data-open-reservation="Kopi Senja Kemang">
+                Reservasi Meja
+              </button>
+            </div>
+          </article>
+
+          <!-- Senopati -->
+          <article class="branch-card" data-card-reveal>
+            <div class="branch-card-top">
+              <div class="branch-header-row">
+                <div>
+                  <h3 class="branch-name">Kopi Senja Senopati</h3>
+                  <p class="branch-address">Jl. Senopati No. 72, Kebayoran Baru, Jakarta Selatan</p>
+                </div>
+                <span class="sage-pill tabular-nums">07.00–22.00 WIB</span>
+              </div>
+
+              <div class="facility-list">
+                <span class="facility-tag tabular-nums">Wi-Fi 150 Mbps</span>
+                <span class="facility-tag">Stopkontak</span>
+                <span class="facility-tag">Teras Rindang</span>
+              </div>
+            </div>
+
+            <div class="branch-card-actions">
+              <a class="btn btn-outline btn-md" href="https://maps.google.com/?q=Jl.+Senopati+No.+72+Kebayoran+Baru+Jakarta+Selatan" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11z"></path>
+                  <circle cx="12" cy="10" r="2.2"></circle>
+                </svg>
+                <span>Google Maps</span>
+              </a>
+              <button class="btn btn-primary btn-md" type="button" data-open-reservation="Kopi Senja Senopati">
+                Reservasi Meja
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Catatan Tamu -->
+        <div class="guest-notes">
+          <p class="eyebrow guest-notes-label">CATATAN TAMU</p>
+          <div class="notes-grid">
+            <blockquote class="note-card" data-card-reveal>
+              <p class="note-quote">
+                "V60 Aceh Gayo di sini selalu konsisten. Tempatnya tenang banget buat WFC pagi sampai sore tanpa berisik musik keras."
+              </p>
+              <footer class="note-author">— Nadira Putri, Arsitek</footer>
+            </blockquote>
+
+            <blockquote class="note-card" data-card-reveal>
+              <p class="note-quote">
+                "Es Kopi Senja dan Butter Croissant-nya jadi rutinitas wajib sebelum meeting di area Senopati. Pelayanannya ramah dan cepat."
+              </p>
+              <footer class="note-author">— Dimas Pratama, Product Designer</footer>
+            </blockquote>
+
+            <blockquote class="note-card" data-card-reveal>
+              <p class="note-quote">
+                "Teras rindang di cabang Kemang bikin betah duduk lama di ujung hari. Aren Oat Latte-nya seimbang, nggak terlalu manis."
+              </p>
+              <footer class="note-author">— Raka Mahendra, Penulis</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 5: Footer (#18110D) -->
+  <footer class="site-footer" id="kontak">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <p class="footer-brand">Kopi Senja</p>
+        <p class="footer-tagline">
+          Small-batch specialty coffee &amp; roastery di Kemang dan Senopati, Jakarta Selatan.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navigasi Footer">
+        <a class="footer-wa-link" href="https://wa.me/6285705061812?text=%5BDemo%20Kopi%20Senja%20%E2%80%94%20Alur%20Developer%5D%20Halo%20Kopi%20Senja%2C%20saya%20ingin%20tanya%20ketersediaan%20menu%20hari%20ini." target="_blank" rel="noopener noreferrer">
+          Pesan via WhatsApp
+        </a>
+        <a class="footer-link" href="#cerita">Cerita</a>
+        <a class="footer-link" href="#menu">Menu</a>
+        <a class="footer-link" href="#ruang">Ruang</a>
+        <a class="footer-link" href="#cabang">Cabang</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="tabular-nums">© 2026 Kopi Senja. Diseduh di Jakarta Selatan.</p>
+      <p>Demo oleh Alur Developer.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="overlay-backdrop" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-nav-title" aria-hidden="true" hidden>
+    <div class="drawer-panel drawer-panel-left">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="mobile-nav-title">Kopi Senja</h2>
+        <button class="icon-close-btn" type="button" data-close-overlay="mobile-nav-drawer" aria-label="Tutup menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Navigasi Mobile">
+        <a class="mobile-nav-link" href="#cerita" data-mobile-nav-link>Cerita</a>
+        <a class="mobile-nav-link" href="#menu" data-mobile-nav-link>Menu Hari Ini</a>
+        <a class="mobile-nav-link" href="#ruang" data-mobile-nav-link>Craft &amp; Ruang</a>
+        <a class="mobile-nav-link" href="#cabang" data-mobile-nav-link>Cabang Jakarta Selatan</a>
+      </nav>
+      <div class="mobile-nav-footer">
+        <button class="btn btn-primary btn-full" type="button" data-open-reservation="" data-close-before-modal="mobile-nav-drawer">
+          Reservasi Meja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-in Cart Drawer -->
+  <div class="overlay-backdrop" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true" hidden>
+    <div class="drawer-panel drawer-panel-right">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="cart-drawer-title">Keranjang Pesanan</h2>
+          <p class="drawer-subtitle">Ambil di kedai atau pesan antar via WhatsApp.</p>
+        </div>
+        <button class="icon-close-btn" type="button" data-close-overlay="cart-drawer" aria-label="Tutup keranjang">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="cart-empty" id="cart-empty-state">
+          <p>Keranjang masih kosong. Pilih kopi atau pastry dari Menu Hari Ini untuk mulai memesan.</p>
+        </div>
+        <ul class="cart-list" id="cart-items-list" aria-live="polite" hidden></ul>
+
+        <div class="cart-note-field" id="cart-note-wrap" hidden>
+          <label class="field-label" for="cart-note">Catatan Pesanan (opsional)</label>
+          <textarea class="field-input field-textarea" id="cart-note" rows="2" maxlength="180" placeholder="Contoh: Kurangi gula, ambil di Kemang jam 16.00"></textarea>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="cart-total-row">
+          <span>Total Pesanan</span>
+          <strong class="tabular-nums" id="cart-total-amount">Rp0</strong>
+        </div>
+        <div class="cart-footer-actions">
+          <button class="btn btn-primary btn-full" id="cart-checkout-btn" type="button" disabled>
+            Pesan via WhatsApp
+          </button>
+          <button class="btn btn-outline btn-full" id="cart-clear-btn" type="button" hidden>
+            Kosongkan Keranjang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reservation Modal -->
+  <div class="overlay-backdrop modal-backdrop" id="reservation-modal" role="dialog" aria-modal="true" aria-labelledby="res-modal-title" aria-hidden="true" hidden>
+    <div class="modal-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="res-modal-title">Reservasi Meja</h2>
+          <p class="drawer-subtitle">Pilih cabang dan waktu kunjungan Anda.</p>
+        </div>
+        <button class="icon-close-btn" type="button" data-close-overlay="reservation-modal" aria-label="Tutup modal reservasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form class="res-form" id="reservation-form">
+        <div class="field-group">
+          <label class="field-label" for="res-branch">Cabang</label>
+          <select class="field-input" id="res-branch" name="branch">
+            <option value="Kopi Senja Kemang">Kopi Senja Kemang</option>
+            <option value="Kopi Senja Senopati">Kopi Senja Senopati</option>
+          </select>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="res-date">Tanggal</label>
+            <input class="field-input tabular-nums" id="res-date" name="date" type="date" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="res-time">Jam</label>
+            <input class="field-input tabular-nums" id="res-time" name="time" type="time" value="16:00" min="07:00" max="21:30" required>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="res-guests">Jumlah Tamu</label>
+            <input class="field-input tabular-nums" id="res-guests" name="guests" type="number" min="1" max="12" value="2" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="res-name">Nama Lengkap</label>
+            <input class="field-input" id="res-name" name="name" type="text" maxlength="80" placeholder="Contoh: Nadira Putri" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="res-note">Catatan Meja (opsional)</label>
+          <input class="field-input" id="res-note" name="note" type="text" maxlength="120" placeholder="Contoh: Area dekat stopkontak atau teras">
+        </div>
+
+        <button class="btn btn-primary btn-full btn-lg" type="submit">
+          Kirim Reservasi via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Status -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
