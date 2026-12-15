@@ -45,6 +45,7 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
@@ -53,6 +54,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="sage-pill" data-hero-reveal>
+            <span class="live-dot" aria-hidden="true"></span>
             <svg class="icon-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9"></circle>
               <polyline points="12 7 12 12 15.5 14"></polyline>
@@ -60,7 +62,7 @@
             <span class="tabular-nums">Buka Setiap Hari · 07.00–22.00 WIB</span>
           </div>
 
-          <h1 class="hero-title" data-hero-reveal>Ritual Kopi di Ujung Senja.</h1>
+          <h1 class="hero-title" data-hero-reveal><span class="split-line"><span class="split-line-inner">Ritual Kopi di</span></span> <span class="split-line"><span class="split-line-inner">Ujung Senja.</span></span></h1>
 
           <p class="hero-lead" data-hero-reveal>
             Roastery small-batch di Jakarta Selatan yang merayakan biji kopi single-origin Indonesia. Kami menyangrai dengan presisi setiap pekan untuk menemani ritual seduh sore yang tenang, hangat, dan tak terburu-buru.
@@ -107,6 +109,7 @@
           </div>
 
           <div class="menu-tabs" role="tablist" aria-label="Kategori Menu">
+            <span class="menu-tab-indicator" id="menu-tab-indicator" aria-hidden="true"></span>
             <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-filter="Semua">Semua</button>
             <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="Signature">Signature</button>
             <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="Manual Brew">Manual Brew</button>
@@ -135,9 +138,12 @@
             <div class="menu-card-footer">
               <span class="menu-card-note">Tersedia Dingin</span>
               <button class="btn-add" type="button" data-add-cart="es-kopi-senja" aria-label="Tambah Es Kopi Senja ke keranjang">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <svg class="icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="5 13 10 17.5 19 7.5"></polyline>
                 </svg>
               </button>
             </div>
@@ -163,9 +169,12 @@
             <div class="menu-card-footer">
               <span class="menu-card-note">100% Nabati</span>
               <button class="btn-add" type="button" data-add-cart="aren-oat-latte" aria-label="Tambah Aren Oat Latte ke keranjang">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <svg class="icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="5 13 10 17.5 19 7.5"></polyline>
                 </svg>
               </button>
             </div>
@@ -191,9 +200,12 @@
             <div class="menu-card-footer">
               <span class="menu-card-note">Panas / Es</span>
               <button class="btn-add" type="button" data-add-cart="v60-aceh-gayo" aria-label="Tambah V60 Aceh Gayo ke keranjang">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <svg class="icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="5 13 10 17.5 19 7.5"></polyline>
                 </svg>
               </button>
             </div>
@@ -219,9 +231,12 @@
             <div class="menu-card-footer">
               <span class="menu-card-note">Panggang Pagi</span>
               <button class="btn-add" type="button" data-add-cart="butter-croissant" aria-label="Tambah Butter Croissant ke keranjang">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <svg class="icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="5 13 10 17.5 19 7.5"></polyline>
                 </svg>
               </button>
             </div>
@@ -247,9 +262,12 @@
             <div class="menu-card-footer">
               <span class="menu-card-note">Seduh Dingin 18 Jam</span>
               <button class="btn-add" type="button" data-add-cart="cold-brew-flores" aria-label="Tambah Cold Brew Flores Bajawa ke keranjang">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <svg class="icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="5 13 10 17.5 19 7.5"></polyline>
                 </svg>
               </button>
             </div>
@@ -275,9 +293,12 @@
             <div class="menu-card-footer">
               <span class="menu-card-note">Karamel Renyah</span>
               <button class="btn-add" type="button" data-add-cart="kouign-amann" aria-label="Tambah Kouign-Amann ke keranjang">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <svg class="icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="5 13 10 17.5 19 7.5"></polyline>
                 </svg>
               </button>
             </div>

@@ -19,8 +19,10 @@
   var activeOverlay = null;
   var lastFocusedEl = null;
   var overlayCloseTimers = new WeakMap();
+  var addBtnTimers = new WeakMap();
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var siteHeader = document.getElementById('site-header');
+  var scrollProgressEl = document.getElementById('scroll-progress');
 
   var cartCountEl = document.getElementById('cart-count');
   var cartOpenBtn = document.getElementById('cart-open-btn');
@@ -192,14 +194,47 @@
   });
 
   /* ------------------------------------------------------------------------
-     Menu Category Filter
+     Menu Category Filter + Gliding Pill Indicator
      ------------------------------------------------------------------------ */
+  var menuTabsWrap = document.querySelector('.menu-tabs');
+  var menuTabIndicator = document.getElementById('menu-tab-indicator');
   var menuTabs = document.querySelectorAll('.menu-tab');
   var menuCards = document.querySelectorAll('.menu-card');
+  var tabGlideTimer = null;
+
+  function animateTabGlide(fromTab, toTab) {
+    if (prefersReduced || !menuTabsWrap || !menuTabIndicator || !fromTab || !toTab || fromTab === toTab) {
+      return;
+    }
+
+    window.clearTimeout(tabGlideTimer);
+    menuTabIndicator.style.transition = 'none';
+    menuTabIndicator.style.width = fromTab.offsetWidth + 'px';
+    menuTabIndicator.style.height = fromTab.offsetHeight + 'px';
+    menuTabIndicator.style.transform =
+      'translate3d(' + fromTab.offsetLeft + 'px, ' + fromTab.offsetTop + 'px, 0)';
+    menuTabsWrap.classList.add('is-gliding');
+    void menuTabIndicator.offsetWidth;
+    menuTabIndicator.style.transition = '';
+
+    window.requestAnimationFrame(function () {
+      menuTabIndicator.style.width = toTab.offsetWidth + 'px';
+      menuTabIndicator.style.height = toTab.offsetHeight + 'px';
+      menuTabIndicator.style.transform =
+        'translate3d(' + toTab.offsetLeft + 'px, ' + toTab.offsetTop + 'px, 0)';
+    });
+
+    tabGlideTimer = window.setTimeout(function () {
+      menuTabsWrap.classList.remove('is-gliding');
+    }, 330);
+  }
 
   menuTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
+      var prevTab = menuTabsWrap ? menuTabsWrap.querySelector('.menu-tab.is-active') : null;
       var filter = tab.getAttribute('data-filter');
+
+      animateTabGlide(prevTab, tab);
 
       menuTabs.forEach(function (item) {
         var isSelected = item === tab;
@@ -368,9 +403,87 @@
     renderCart();
   }
 
+  var cartBumpTimer = null;
+
+  function bumpCartButton() {
+    if (!cartOpenBtn || prefersReduced) return;
+    window.clearTimeout(cartBumpTimer);
+    cartOpenBtn.classList.remove('is-bumped');
+    void cartOpenBtn.offsetWidth;
+    cartOpenBtn.classList.add('is-bumped');
+    cartBumpTimer = window.setTimeout(function () {
+      cartOpenBtn.classList.remove('is-bumped');
+    }, 300);
+  }
+
+  function launchCartDot(sourceBtn) {
+    if (prefersReduced || !window.gsap || !cartOpenBtn || !sourceBtn) {
+      bumpCartButton();
+      return;
+    }
+
+    var startRect = sourceBtn.getBoundingClientRect();
+    var endRect = cartOpenBtn.getBoundingClientRect();
+    if (!startRect.width || !endRect.width) {
+      bumpCartButton();
+      return;
+    }
+
+    var startX = startRect.left + startRect.width / 2 - 5;
+    var startY = startRect.top + startRect.height / 2 - 5;
+    var endX = endRect.left + endRect.width / 2 - 5;
+    var endY = endRect.top + endRect.height / 2 - 5;
+    var midX = startX + (endX - startX) * 0.45;
+    var midY = Math.min(startY, endY) - 28;
+
+    var dot = document.createElement('div');
+    dot.className = 'fly-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dot);
+
+    window.gsap.set(dot, { x: startX, y: startY, scale: 1, opacity: 1 });
+    window.gsap
+      .timeline({
+        onComplete: function () {
+          if (dot.parentNode) dot.parentNode.removeChild(dot);
+          bumpCartButton();
+        }
+      })
+      .to(dot, {
+        x: midX,
+        y: midY,
+        scale: 1.1,
+        duration: 0.22,
+        ease: 'power2.out'
+      })
+      .to(dot, {
+        x: endX,
+        y: endY,
+        scale: 0.5,
+        opacity: 0.2,
+        duration: 0.26,
+        ease: 'power2.in'
+      });
+  }
+
+  function triggerAddMorph(btn) {
+    var existingTimer = addBtnTimers.get(btn);
+    if (existingTimer) {
+      window.clearTimeout(existingTimer);
+    }
+    btn.classList.add('is-added');
+    var timerId = window.setTimeout(function () {
+      btn.classList.remove('is-added');
+      addBtnTimers.delete(btn);
+    }, 750);
+    addBtnTimers.set(btn, timerId);
+  }
+
   document.querySelectorAll('[data-add-cart]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       addToCart(btn.getAttribute('data-add-cart'));
+      triggerAddMorph(btn);
+      launchCartDot(btn);
     });
   });
 
@@ -490,14 +603,29 @@
   var scrollTicking = false;
 
   function syncHeaderScrollState() {
-    if (!siteHeader) return;
-    siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    }
+    if (scrollProgressEl) {
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgressEl.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+    }
     scrollTicking = false;
   }
 
   syncHeaderScrollState();
   window.addEventListener(
     'scroll',
+    function () {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(syncHeaderScrollState);
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    'resize',
     function () {
       if (scrollTicking) return;
       scrollTicking = true;
@@ -542,7 +670,70 @@
   }
 
   /* ------------------------------------------------------------------------
-     GSAP 3 + ScrollTrigger Motion Choreography (Once-only, zero bounce)
+     Desktop Pointer Micro-Interactions (3D Tilt + Sheen & Magnetic Pull)
+     ------------------------------------------------------------------------ */
+  function attachMagneticPull(el, maxPull) {
+    var qX = window.gsap.quickTo(el, 'x', { duration: 0.34, ease: 'power3.out' });
+    var qY = window.gsap.quickTo(el, 'y', { duration: 0.34, ease: 'power3.out' });
+
+    el.addEventListener('pointermove', function (event) {
+      var rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var relX = (event.clientX - rect.left) / rect.width - 0.5;
+      var relY = (event.clientY - rect.top) / rect.height - 0.5;
+      qX(relX * 2 * maxPull);
+      qY(relY * 2 * maxPull);
+    });
+
+    el.addEventListener('pointerleave', function () {
+      qX(0);
+      qY(0);
+    });
+  }
+
+  function initPointerInteractions() {
+    if (prefersReduced || !window.gsap) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    menuCards.forEach(function (card) {
+      window.gsap.set(card, { transformPerspective: 900 });
+      var qRX = window.gsap.quickTo(card, 'rotateX', { duration: 0.35, ease: 'power2.out' });
+      var qRY = window.gsap.quickTo(card, 'rotateY', { duration: 0.35, ease: 'power2.out' });
+      var qLift = window.gsap.quickTo(card, 'y', { duration: 0.3, ease: 'power3.out' });
+
+      card.addEventListener('pointerenter', function () {
+        qLift(-4);
+      });
+
+      card.addEventListener('pointermove', function (event) {
+        var rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var px = (event.clientX - rect.left) / rect.width;
+        var py = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        qRY((px - 0.5) * 4.2);
+        qRX((0.5 - py) * 4.2);
+      });
+
+      card.addEventListener('pointerleave', function () {
+        qRX(0);
+        qRY(0);
+        qLift(0);
+      });
+    });
+
+    document.querySelectorAll('.btn-primary, .btn-outline').forEach(function (btn) {
+      attachMagneticPull(btn, 3.5);
+    });
+
+    document.querySelectorAll('.btn-add').forEach(function (btn) {
+      attachMagneticPull(btn, 2.5);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     GSAP 3 + ScrollTrigger Editorial Choreography (Once-only, zero bounce)
      ------------------------------------------------------------------------ */
   function initMotion() {
     if (!window.gsap || !window.ScrollTrigger) return;
@@ -558,19 +749,20 @@
       heroTl
         .from('.hero-copy .sage-pill', {
           opacity: 0,
-          y: 12,
-          duration: 0.45,
+          y: 10,
+          duration: 0.4,
           clearProps: 'opacity,transform'
         })
         .from(
-          '.hero-title',
+          '.hero-title .split-line-inner',
           {
-            opacity: 0,
-            y: 18,
-            duration: 0.55,
-            clearProps: 'opacity,transform'
+            yPercent: 108,
+            duration: 0.82,
+            stagger: 0.11,
+            ease: 'power4.out',
+            clearProps: 'transform'
           },
-          '-=0.30'
+          '-=0.28'
         )
         .from(
           '.hero-lead',
@@ -580,7 +772,7 @@
             duration: 0.5,
             clearProps: 'opacity,transform'
           },
-          '-=0.36'
+          '-=0.46'
         )
         .from(
           '.hero-cta-row > *',
@@ -591,7 +783,7 @@
             stagger: 0.09,
             clearProps: 'opacity,transform'
           },
-          '-=0.32'
+          '-=0.34'
         )
         .from(
           '.hero-metrics',
@@ -604,14 +796,24 @@
           '-=0.28'
         )
         .from(
+          '.hero-frame',
+          {
+            clipPath: 'inset(12% 0% 0% 0% round 8px)',
+            duration: 0.92,
+            stagger: 0.14,
+            ease: 'power3.out',
+            clearProps: 'clipPath'
+          },
+          0.08
+        )
+        .from(
           '.hero-frame img',
           {
-            scale: 1.05,
-            opacity: 0.9,
-            duration: 0.72,
-            stagger: 0.12,
+            scale: 1.09,
+            duration: 0.95,
+            stagger: 0.14,
             ease: 'power2.out',
-            clearProps: 'opacity,transform'
+            clearProps: 'transform'
           },
           0.08
         );
@@ -621,6 +823,7 @@
         y: 16,
         duration: 0.5,
         ease: 'power2.out',
+        immediateRender: false,
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: '#menu',
@@ -631,10 +834,12 @@
 
       gsap.from('.menu-card', {
         opacity: 0,
-        y: 20,
-        duration: 0.52,
+        y: 22,
+        scale: 0.985,
+        duration: 0.55,
         stagger: 0.095,
         ease: 'power2.out',
+        immediateRender: false,
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: '#menu-grid',
@@ -643,11 +848,13 @@
         }
       });
 
-      gsap.from('#ruang .craft-copy', {
+      gsap.from('#ruang .craft-copy > *', {
         opacity: 0,
         y: 18,
         duration: 0.55,
+        stagger: 0.08,
         ease: 'power2.out',
+        immediateRender: false,
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: '#ruang',
@@ -656,13 +863,67 @@
         }
       });
 
+      gsap.from('.craft-origins', {
+        '--origins-line': 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: '--origins-line',
+        scrollTrigger: {
+          trigger: '.craft-origins',
+          start: 'top 92%',
+          once: true
+        }
+      });
+
+      gsap.from('#ruang .craft-frame', {
+        clipPath: 'inset(10% 0% 0% 0% round 8px)',
+        duration: 0.85,
+        stagger: 0.14,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'clipPath',
+        scrollTrigger: {
+          trigger: '#ruang .craft-media-grid',
+          start: 'top 90%',
+          once: true
+        }
+      });
+
+      gsap.from('#ruang .craft-frame-left', {
+        y: 18,
+        duration: 0.85,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#ruang .craft-media-grid',
+          start: 'top 90%',
+          once: true
+        }
+      });
+
+      gsap.from('#ruang .craft-frame-right', {
+        y: 30,
+        duration: 0.85,
+        delay: 0.1,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#ruang .craft-media-grid',
+          start: 'top 90%',
+          once: true
+        }
+      });
+
       gsap.from('#ruang .craft-frame img', {
-        scale: 1.04,
-        opacity: 0.88,
-        duration: 0.65,
-        stagger: 0.11,
+        scale: 1.07,
+        duration: 0.88,
+        stagger: 0.14,
         ease: 'power2.out',
-        clearProps: 'opacity,transform',
+        immediateRender: false,
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: '#ruang .craft-media-grid',
           start: 'top 90%',
@@ -673,9 +934,10 @@
       gsap.from(['#cabang .branch-heading', '#cabang .branch-card'], {
         opacity: 0,
         y: 16,
-        duration: 0.5,
-        stagger: 0.09,
+        duration: 0.52,
+        stagger: 0.1,
         ease: 'power2.out',
+        immediateRender: false,
         clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: '#cabang',
@@ -684,15 +946,32 @@
         }
       });
 
+      gsap.from('#cabang .facility-tag', {
+        opacity: 0,
+        y: 8,
+        duration: 0.35,
+        stagger: 0.045,
+        ease: 'power2.out',
+        immediateRender: false,
+        clearProps: 'opacity,transform',
+        scrollTrigger: {
+          trigger: '#cabang .branch-grid',
+          start: 'top 90%',
+          once: true
+        }
+      });
+
       gsap.from(['#cabang .guest-notes-label', '#cabang .note-card'], {
         opacity: 0,
         y: 16,
-        duration: 0.5,
-        stagger: 0.09,
+        duration: 0.45,
+        delay: 0.14,
+        stagger: 0.08,
         ease: 'power2.out',
+        immediateRender: false,
         clearProps: 'opacity,transform',
         scrollTrigger: {
-          trigger: '#cabang .guest-notes',
+          trigger: '#cabang',
           start: 'top 92%',
           once: true
         }
@@ -702,5 +981,6 @@
 
   renderCart();
   setDefaultReservationDate();
+  initPointerInteractions();
   initMotion();
 })();
